@@ -1,4 +1,4 @@
-const CACHE='zoc-pay-8-9-20261128';
+const CACHE='zoc-pay-8-10-20261128';
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.add(new Request('./index.html',{cache:'reload'}));await Promise.allSettled(FILES.slice(1).map(f=>cache.add(new Request(f,{cache:'reload'}))));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{await self.clients.claim();await Promise.all((await caches.keys()).filter(k=>k.startsWith('zoc-pay-')&&k!==CACHE).map(k=>caches.delete(k)));})()));
